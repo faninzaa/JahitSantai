@@ -1,0 +1,81 @@
+body {
+    zoom: 0.8;
+}
+
+a,
+button {
+    transition: all 0.2s ease-in-out;
+}
+
+input[type="text"]:focus {
+    box-shadow: 0 0 0 4px rgba(31, 42, 68, 0.1);
+}
+
+.grid>.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.grid>.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+.pg-blade {
+    display: flex;
+    justify-content: center;
+    margin-top: 48px;
+}
+
+.pg-blade .pg-pages {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pg-blade .pg-item {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line, #d9dde5);
+    background: transparent;
+    font-size: 22px;
+    line-height: 1;
+    color: var(--navy, #1F2A44);
+    text-decoration: none;
+    display: grid;
+    place-items: center;
+    transition: border-color .15s;
+}
+
+.pg-blade a.pg-item:hover {
+    border-color: var(--navy, #1F2A44);
+}
+
+.pg-blade .pg-item.on {
+    background: var(--navy, #1F2A44);
+    color: #fff;
+    border-color: var(--navy, #1F2A44);
+}
+
+.pg-blade .pg-nav {
+    width: 36px;
+    height: 40px;
+    border: 0;
+    color: var(--navy, #1F2A44);
+    display: grid;
+    place-items: center;
+}
+
+.pg-blade svg {
+    width: 26px;
+    height: 26px;
+}
+
+.pg-blade .pg-dots {
+    color: #94a3b8;
+    padding: 0 4px;
+}

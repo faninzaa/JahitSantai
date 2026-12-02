@@ -44,7 +44,6 @@
 
 <body class="text-slate-800">
 
-    {{-- ===================== NAVBAR ===================== --}}
     <header class="bg-white sticky top-0 z-50 border-b border-slate-100">
         <nav class="max-w-screen-2xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
             <a href="{{ url('/') }}" class="flex items-center gap-2 text-2xl font-bold text-slate-900">
@@ -60,9 +59,9 @@
 
             <div class="flex items-center gap-2">
 
-                {{-- ============ DROPDOWN BAHASA (ID / EN) ============ --}}
                 <div x-data="{ open: false }" @keydown.escape.window="open = false" class="relative">
-                    <button @click="open = !open" type="button" aria-label="Pilih bahasa" :aria-expanded="open"
+                    <button @click="open = !open" type="button" aria-label="{{ __('nav.choose_language') }}"
+                        :aria-expanded="open"
                         class="flex items-center justify-center h-10 w-10 rounded-full text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
                             stroke-linecap="round" stroke-linejoin="round">
@@ -91,7 +90,6 @@
                     </div>
                 </div>
 
-                {{-- ============ TOMBOL LOGIN ============ --}}
                 <a href="{{ url('/login') }}" class="ml-1 px-5 py-2.5 rounded-md text-white font-semibold transition"
                     style="background-color: #1F2A44;">
                     {{ __('nav.login') }}
@@ -126,13 +124,13 @@
                 {{-- Filter pills --}}
                 <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
                     @php
-                        $kategori = ['Semua', 'Permak', 'Jahit Baru', 'Kustom Desain', 'Aksesoris'];
+                        $kategori = ['Semua', 'Permak', 'Kustom Desain'];
                         $aktif = request('kategori', 'Semua');
                     @endphp
 
                     @foreach ($kategori as $item)
                                     <a href="{{ url('/layanan') }}?kategori={{ urlencode($item) }}" class="px-5 py-2 rounded-full text-sm font-medium border transition
-                                                                                {{ $aktif === $item
+                                                                                                                                                                {{ $aktif === $item
                         ? 'bg-navy text-white border-navy'
                         : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50' }}">
                                         {{ $item }}
@@ -147,65 +145,33 @@
     <section class="pb-20">
         <div class="max-w-screen-2xl mx-auto px-6 md:px-10">
 
-            @php
-                $items = [
-                    [
-                        'nama' => 'Permak Rok',
-                        'kategori' => 'Permak',
-                        'deskripsi' => 'Kecilkan pinggang, pendekkan panjang, atau rapikan kelim rok sesuai bentuk badan dan...',
-                        'harga' => 'Rp 20.000',
-                        'gambar' => 'images/gambaratas.png',
-                    ],
-                    [
-                        'nama' => 'Jahit Kemeja',
-                        'kategori' => 'Jahit Baru',
-                        'deskripsi' => 'Buat kemeja kustom dengan bahan pilihan Anda. Pilih ukuran, warna, dan detail...',
-                        'harga' => 'Rp 100.000',
-                        'gambar' => 'images/gambaratas.png',
-                    ],
-                    [
-                        'nama' => 'Kustom Kebaya',
-                        'kategori' => 'Kustom Desain',
-                        'deskripsi' => 'Buat kemeja kustom dengan bahan pilihan Anda. Pilih ukuran, warna, dan detail...',
-                        'harga' => 'Rp 170.000',
-                        'gambar' => 'images/gambaratas.png',
-                    ],
-                    [
-                        'nama' => 'Kustom Dress',
-                        'kategori' => 'Kustom Desain',
-                        'deskripsi' => 'Desain dress impian Anda dan biarkan kami mewujudkannya dengan jahitan presisi...',
-                        'harga' => 'Rp 220.000',
-                        'gambar' => 'images/gambaratas.png',
-                    ],
-                ];
-            @endphp
-
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                @foreach ($items as $item)
-                    {{-- Card: gambar diberi padding & rounded sendiri, tidak memenuhi lebar card --}}
+                @forelse ($items as $item)
                     <div class="bg-white rounded-2xl border border-black/10 shadow-sm p-3 flex flex-col">
-                        <img src="{{ asset($item['gambar']) }}" alt="{{ $item['nama'] }}"
+                        <img src="{{ asset('storage/' . $item->gambar) }}" alt="{{ $item->nama_layanan }}"
                             class="w-full h-48 object-cover rounded-xl">
 
                         <div class="pt-5 px-2 pb-2 flex flex-col flex-1">
                             <div class="flex items-start justify-between gap-2">
-                                <h3 class="text-lg font-bold text-slate-900">{{ $item['nama'] }}</h3>
+                                <h3 class="text-lg font-bold text-slate-900">{{ $item->nama_layanan }}</h3>
                                 <span
                                     class="shrink-0 text-xs font-medium bg-indigo-100 text-indigo-600 px-2.5 py-1 rounded-full">
-                                    {{ $item['kategori'] }}
+                                    {{ $item->kategori }}
                                 </span>
                             </div>
 
                             <p class="mt-2 text-sm text-slate-500 leading-relaxed line-clamp-2">
-                                {{ $item['deskripsi'] }}
+                                {{ $item->deskripsi }}
                             </p>
 
                             <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between">
                                 <div>
                                     <p class="text-xs text-slate-400">Mulai dari</p>
-                                    <p class="font-bold text-slate-900">{{ $item['harga'] }}</p>
+                                    <p class="font-bold text-slate-900">Rp
+                                        {{ number_format((float) preg_replace('/[^0-9]/', '', $item->harga), 0, ',', '.') }}
+                                    </p>
                                 </div>
-                                <a href="{{ url('/layanan/' . \Illuminate\Support\Str::slug($item['nama'])) }}"
+                                <a href="{{ url('/layanan/' . $item->id) }}"
                                     class="flex items-center gap-1 text-sm font-semibold text-navy hover:underline">
                                     Lihat Detail
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
@@ -216,26 +182,14 @@
                             </div>
                         </div>
                     </div>
-                @endforeach
+                @empty
+                    <p class="text-slate-500 text-center col-span-4">Layanan tidak ditemukan.</p>
+                @endforelse
             </div>
 
-            {{-- Pagination --}}
+            {{-- Pagination asli dari Laravel --}}
             <div class="mt-12 flex items-center justify-center gap-2">
-                @for ($i = 1; $i <= 5; $i++)
-                            <a href="{{ url('/layanan') }}?page={{ $i }}" class="w-10 h-10 flex items-center justify-center rounded-full text-sm font-medium transition
-                                                                {{ request('page', 1) == $i
-                    ? 'bg-navy text-white'
-                    : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50' }}">
-                                {{ $i }}
-                            </a>
-                @endfor
-                <a href="#"
-                    class="w-10 h-10 flex items-center justify-center rounded-full border border-slate-200 text-slate-600 hover:bg-slate-50 transition">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
-                    </svg>
-                </a>
+                {{ $items->links() }}
             </div>
 
         </div>
@@ -258,7 +212,6 @@
                     <li><a href="#" class="hover:text-white">Permak Pakaian</a></li>
                     <li><a href="#" class="hover:text-white">Jahit Baru</a></li>
                     <li><a href="#" class="hover:text-white">Custom Desain</a></li>
-                    <li><a href="#" class="hover:text-white">Ukur di Rumah</a></li>
                 </ul>
             </div>
 

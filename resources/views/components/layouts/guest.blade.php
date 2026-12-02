@@ -30,8 +30,8 @@
 
         <!-- Logo kiri atas -->
         <div class="absolute top-6 left-8 z-20">
-            <a href="/" class="text-xl font-semibold text-navy"
-                style="font-family: 'Poppins', sans-serif;">JahitSantai</a>
+            <img src="{{ asset('images/logoweb.svg') }}" class="h-10 w-auto">
+            <a href="/berandablmlogin"></a>
         </div>
 
         <!-- Dekorasi benang/jarum, kiri atas -->

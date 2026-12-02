@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Pesanan;
+use App\Models\Ulasan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class ProfilController extends Controller
 {
-    // Tab: Informasi akun
     public function show(Request $request)
     {
         return view('profil.profiluser', [
@@ -16,30 +17,19 @@ class ProfilController extends Controller
         ]);
     }
 
-    // Tab: Riwayat pemesanan
-    public function riwayatPemesanan(Request $request)
-    {
-        return view('profil.profilpemesanan');
-    }
-
-    // Tab: Riwayat ulasan
-    public function riwayatUlasan(Request $request)
-    {
-        return view('profil.profilulasan');
-    }
-
     public function update(Request $request)
     {
         $user = $request->user();
 
         $validated = $request->validate([
-            'name'  => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'max:255'],
             'email' => [
                 'required',
                 'email',
                 Rule::unique('users', 'email')->ignore($user->id),
             ],
             'no_hp' => ['nullable', 'string', 'max:15'],
+            'alamat' => ['nullable', 'string', 'max:255'],
         ]);
 
         $user->update($validated);
@@ -50,21 +40,79 @@ class ProfilController extends Controller
     public function updateFoto(Request $request)
     {
         $request->validate([
-            'foto' => ['required', 'image', 'mimes:jpg,jpeg,png', 'max:2048'], // maks 2MB
+            'foto' => ['required', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
         ]);
 
         $user = $request->user();
 
-        // Hapus foto lama kalau ada
         if ($user->foto) {
             Storage::disk('public')->delete($user->foto);
         }
 
-        // Simpan foto baru: hasilnya "pfp/namafile.jpg" di storage/app/public
         $path = $request->file('foto')->store('pfp', 'public');
 
         $user->update(['foto' => $path]);
 
         return redirect()->route('profil.show')->with('success', 'Foto profil berhasil diperbarui.');
+    }
+
+    public function pesanan(Request $request)
+    {
+        $filter = $request->query('status', 'semua');
+
+        $query = Pesanan::with(['layanan', 'ulasan'])
+            ->where('user_id', auth()->id())
+            ->latest();
+
+        if (isset(Pesanan::$kelompok[$filter])) {
+            $query->whereIn('status', Pesanan::$kelompok[$filter]);
+        }
+
+        return view('profil.profilpesanan', [
+            'orders' => $query->get(),
+            'filter' => $filter,
+        ]);
+    }
+
+    public function ulasan(Request $request)
+    {
+        $tab = $request->query('tab', 'selesai');
+
+        $telahDiulas = Ulasan::with('pesanan.layanan')
+            ->where('user_id', auth()->id())
+            ->latest('waktu')
+            ->get();
+
+        $menunggu = Pesanan::with('layanan')
+            ->where('user_id', auth()->id())
+            ->where('status', 'selesai')
+            ->doesntHave('ulasan')
+            ->latest()
+            ->get();
+
+        return view('profil.profilulasan', compact('tab', 'telahDiulas', 'menunggu'));
+    }
+
+    public function simpanUlasan(Request $request, Pesanan $pesanan)
+    {
+        abort_if((int) $pesanan->user_id !== (int) auth()->id(), 403);
+
+        if ($pesanan->status !== 'selesai' || $pesanan->ulasan) {
+            return back()->with('error', 'Pesanan ini tidak bisa diulas.');
+        }
+
+        $data = $request->validate([
+            'rating' => 'required|integer|between:1,5',
+            'komentar' => 'nullable|string|max:500',
+        ]);
+
+        $pesanan->ulasan()->create([
+            'user_id' => auth()->id(),
+            'rating' => $data['rating'],
+            'isi_ulasan' => $data['komentar'] ?? null,
+            'waktu' => now(),
+        ]);
+
+        return back()->with('success', 'Terima kasih atas ulasanmu!');
     }
 }

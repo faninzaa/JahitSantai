@@ -1,9 +1,12 @@
-@extends('layouts.app')
+@extends('components.layouts.app')
 @section('title', 'Pengaturan - JahitSantai')
 
+@push('styles')
+    <link rel="stylesheet" href="{{ asset('css/profpeng.css') }}">
+@endpush
+
 @section('content')
-    <h1 class="page-title">Profil Saya</h1>
-    <p class="page-subtitle">Kelola informasi akun dan pengaturan Anda</p>
+    @include('profil.header', ['active' => 'pengaturan'])
 
     @php
         $notif = [

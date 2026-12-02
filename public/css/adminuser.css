@@ -1,4 +1,7 @@
-/* admin-user.css: khusus halaman User */
+body {
+    zoom: 0.8;
+}
+
 .u td {
     height: 59px
 }
@@ -7,16 +10,9 @@
     text-align: center
 }
 
-.u td:last-child svg {
-    width: 22px;
-    height: 22px;
-    cursor: pointer;
-    stroke: var(--navy)
-}
-
 .bell-wrap {
     position: relative;
-    margin-right: 36px;
+    margin-right: 22px;
     cursor: pointer
 }
 
@@ -73,20 +69,6 @@
     color: var(--red)
 }
 
-.del-btn {
-    background: none;
-    border: 0;
-    padding: 6px;
-    cursor: pointer;
-    display: inline-flex
-}
-
-.del-btn svg {
-    width: 20px;
-    height: 20px;
-    stroke: var(--red)
-}
-
 .filters select.pill {
     appearance: none;
     -webkit-appearance: none;
@@ -104,4 +86,159 @@
 
 .filters select.pill:focus {
     outline: none
+}
+
+.tablewrap {
+    background: #fff;
+    border: 1px solid #E3E8F1;
+    border-radius: 16px;
+    box-shadow: none;
+}
+
+table.u {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+table.u th {
+    background: #F6F8FC;
+    color: #6B7794;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    text-align: left;
+    padding: 14px 18px;
+    border-bottom: 1px solid #E8ECF4;
+    white-space: nowrap;
+}
+
+table.u td {
+    height: 59px;
+    padding: 12px 18px;
+    font-size: 13.5px;
+    color: #1E2A4A;
+    border-bottom: 1px solid #F0F3F8;
+    vertical-align: middle;
+    transition: background .15s ease;
+}
+
+table.u tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+table.u tbody tr:hover td {
+    background: #F9FAFC;
+}
+
+table.u th.c,
+table.u td.c {
+    text-align: center;
+}
+
+table.u .role {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #F1F3F8;
+    color: #475069;
+    white-space: nowrap;
+}
+
+table.u .role.admin {
+    background: #EDE9FE;
+    color: #6D28D9;
+}
+
+table.u .role.user {
+    background: #DBEAFE;
+    color: #1D4ED8;
+}
+
+table.u td:last-child {
+    text-align: center;
+}
+
+table.u td:last-child button,
+table.u td:last-child a {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid #E8ECF4;
+    border-radius: 10px;
+    background: #fff;
+    color: #5A6585;
+    cursor: pointer;
+    transition: all .15s ease;
+}
+
+table.u td:last-child svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+}
+
+table.u td:last-child button:hover,
+table.u td:last-child a:hover {
+    border-color: #FECACA;
+    color: #DC2626;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px -4px rgba(220, 38, 38, .35);
+}
+
+table.u .del-btn svg {
+    stroke: currentColor;
+    width: 16px;
+    height: 16px;
+}
+
+table.u td.empty {
+    padding: 44px 18px;
+    text-align: center;
+    color: #8A94AE;
+}
+
+table.u {
+    min-width: 560px;
+}
+
+table.u td {
+    height: auto;
+    padding: 14px 20px;
+}
+
+table.u td:nth-child(1) {
+    font-weight: 400;
+    color: inherit;
+}
+
+.uname {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1E2A4A;
+}
+
+.umail {
+    margin-top: 2px;
+    font-size: 12.5px;
+    color: #8A94AE;
+}
+
+table.u .role {
+    padding: 6px 14px;
+    font-size: 12.5px;
+    letter-spacing: .01em;
+}
+
+table.u td.wkt {
+    font-size: 13px;
+    color: #6B7794;
 }

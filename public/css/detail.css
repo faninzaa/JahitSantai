@@ -1,4 +1,7 @@
-/* modaldetail.css - popup Detail & Progres Pesanan */
+body {
+  zoom: 0.8;
+}
+
 body.modal-open {
   overflow: hidden;
 }

@@ -1,0 +1,91 @@
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, .5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 16px;
+}
+
+.modal[hidden] {
+    display: none;
+}
+
+.modal-box {
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+}
+
+.modal-box h3 {
+    margin: 0 0 4px;
+}
+
+.modal-sub {
+    margin: 0 0 16px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: none;
+    border: 0;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.modal-box textarea {
+    width: 100%;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 10px;
+    font: inherit;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.modal-err {
+    color: #dc2626;
+    font-size: 13px;
+    margin: 8px 0 0;
+}
+
+.rate-stars {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-bottom: 12px;
+}
+
+.rate-stars input {
+    display: none;
+}
+
+.rate-stars label {
+    font-size: 32px;
+    color: #cbd5e1;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.rate-stars input:checked~label,
+.rate-stars label:hover,
+.rate-stars label:hover~label {
+    color: #f59e0b;
+}

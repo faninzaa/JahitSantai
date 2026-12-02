@@ -1,13 +1,16 @@
-/* pesanan.css - filter chip + kartu pesanan. Dipakai: profilpemesanan & profilulasan */
+body {
+    zoom: 0.8;
+}
+
 .chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
-    margin-top: 33px;
+    gap: 12px;
+    margin-top: 28px;
 }
 
 .chip {
-    height: 31px;
+    height: 30px;
     padding: 0 15px;
     border: 1px solid var(--navy);
     border-radius: 16px;
@@ -23,81 +26,157 @@
     color: #fff;
 }
 
+/* Pesan sukses / error dari controller */
+.flash {
+    margin-top: 20px;
+    max-width: 1003px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 13px;
+    letter-spacing: .3px;
+}
+
+.flash-ok {
+    background: #E8F5EC;
+    color: #1E6B3A;
+    border: 1px solid #BFE3CB;
+}
+
+.flash-err {
+    background: #FDECEC;
+    color: #A12B2B;
+    border: 1px solid #F3C4C4;
+}
+
 .card-list {
     display: flex;
     flex-direction: column;
-    gap: 27px;
-    margin-top: 40px;
+    gap: 16px;
+    margin-top: 28px;
     max-width: 1003px;
 }
 
 .order {
     display: flex;
     align-items: center;
-    gap: 38px;
-    min-height: 150px;
-    padding: 0 31px 0 27px;
+    gap: 20px;
+    min-height: 0;
+    padding: 16px 24px;
 }
 
 .order-icon {
-    width: 36px;
-    height: 36px;
+    width: 26px;
+    height: 26px;
     flex: none;
+}
+
+.order-thumb {
+    width: 56px;
+    height: 56px;
+    flex: none;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid var(--line);
 }
 
 .order-info {
     flex: 1;
+    min-width: 0;
 }
 
 .order-id {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
     font-weight: 600;
-    font-size: 17px;
-    letter-spacing: .4px;
-}
-
-.order-name {
-    margin-top: 10px;
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 13px;
     letter-spacing: .3px;
 }
 
+.badge {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    padding: 2px 14px;
+    border-radius: 999px;
+    background: var(--chip);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .3px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.order-name {
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .2px;
+}
+
 .order-date {
-    margin-top: 5px;
+    margin-top: 3px;
+    font-size: 12px;
     color: #3D4760;
-    letter-spacing: .5px;
+    letter-spacing: .3px;
+}
+
+/* Rincian penawaran dari penjahit (meter, biaya jasa, biaya kain) */
+.order-quote {
+    margin-top: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: var(--chip);
+    font-size: 12px;
+    line-height: 1.6;
+    color: #3D4760;
+    letter-spacing: .3px;
+    display: inline-block;
+}
+
+.order-quote b {
+    color: var(--navy);
 }
 
 .order-side {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 12px;
+    gap: 10px;
+    flex: none;
 }
 
 .order-total {
     display: flex;
     align-items: flex-start;
-    gap: 46px;
+    gap: 24px;
 }
 
 .order-total p {
     font-weight: 500;
-    font-size: 18px;
-    line-height: 24px;
-    letter-spacing: .5px;
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: .3px;
     text-align: right;
 }
 
 .btn-detail {
     background: var(--chip);
+    border: 0;
     border-radius: 6px;
-    padding: 3px 22px;
+    padding: 3px 16px;
     font-size: 11px;
-    margin-top: 3px;
+    margin-top: 1px;
+    cursor: pointer;
+}
+
+.order .btn {
+    height: 32px;
+    padding: 0 16px;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
 }
 
 .btn-row {
@@ -117,15 +196,66 @@
     padding: 30px 0;
 }
 
-
 @media (max-width: 900px) {
     .order {
         flex-wrap: wrap;
-        padding: 20px;
-        gap: 16px;
+        padding: 14px 16px;
+        gap: 12px;
+    }
+
+    .order-side {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
     }
 
     .order-total {
-        gap: 16px;
+        gap: 12px;
     }
+}
+
+.order-side .order-kirim {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 0;
+    width: 100%;
+}
+
+.order-side .order-kirim form {
+    margin: 0;
+}
+
+.order-side .btn-kirim {
+    height: 32px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+    background: var(--navy, #1e2a4a);
+    border: 1px solid var(--navy, #1e2a4a);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: opacity .15s;
+}
+
+.order-side .btn-kirim:hover {
+    opacity: .85;
+}
+
+.order-side .kirim-done {
+    height: 32px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1f6b3a;
+    background: #dff3e6;
+    border-radius: 6px;
 }

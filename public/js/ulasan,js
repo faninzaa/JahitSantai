@@ -1,0 +1,21 @@
+(function () {
+    const modal = document.getElementById('modalUlasan');
+    const form = document.getElementById('formUlasan');
+    if (!modal || !form) return;
+
+    document.querySelectorAll('.btn-ulasan').forEach(btn => {
+        btn.addEventListener('click', () => {
+            form.action = form.dataset.action.replace(':id', btn.dataset.id);
+            document.getElementById('ulasanNama').textContent = btn.dataset.nama;
+            form.reset();
+            modal.hidden = false;
+        });
+    });
+
+    modal.addEventListener('click', e => {
+        if (e.target === modal || e.target.hasAttribute('data-close')) modal.hidden = true;
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') modal.hidden = true;
+    });
+})();

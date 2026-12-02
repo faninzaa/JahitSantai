@@ -1,5 +1,5 @@
 <x-layouts.guest>
-    <div class="w-full max-w-xl bg-white rounded-2xl shadow-md border border-gray-100 p-10">
+    <div class="w-full max-w-xl bg-white rounded-2xl shadow-md border border-gray-100 p-10 [zoom:0.8]">
         <div class="mb-7">
             <h1 class="text-2xl font-bold text-gray-900">Selamat Datang</h1>
             <p class="text-base text-gray-500 mt-1">Masuk untuk melanjutkan pesananmu.</p>
@@ -70,7 +70,7 @@
             <!-- Divider -->
             <div class="flex items-center gap-3 mb-4">
                 <div class="flex-1 h-px bg-gray-200"></div>
-                <span class="text-xs text-gray-400 whitespace-nowrap">atau daftar dengan</span>
+                <span class="text-xs text-gray-400 whitespace-nowrap">atau masuk dengan</span>
                 <div class="flex-1 h-px bg-gray-200"></div>
             </div>
 

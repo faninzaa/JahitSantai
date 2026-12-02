@@ -62,7 +62,7 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        return redirect('/dashboarduser'); // sesuaikan tujuan setelah login
+        return redirect('/dashboarduser');
     }
 
     // Menampilkan halaman form login

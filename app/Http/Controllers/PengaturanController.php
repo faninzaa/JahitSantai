@@ -6,44 +6,32 @@ use Illuminate\Http\Request;
 
 class PengaturanController extends Controller
 {
-    private const DEFAULTS = [
-        'notif' => ['status' => true, 'jadwal' => true, 'invoice' => true, 'chat' => true],
-        'bahasa_app' => 'id',
-        'bahasa_notif' => 'id',
-    ];
-
-    public function index()
+    public function index(Request $request)
     {
-        return view('profil.profilpengaturan', [
-            'p' => session('pengaturan', self::DEFAULTS),
-        ]);
+        $p = $request->user()->preferensi ?? [];
+        return view('profil.profilpengaturan', compact('p'));
     }
 
     public function update(Request $request)
     {
         $request->validate([
-            'bahasa_app'   => ['nullable', 'in:id,en'],
-            'bahasa_notif' => ['nullable', 'in:id,en'],
+            'bahasa_app' => 'required|in:id,en',
+            'bahasa_notif' => 'required|in:id,en',
         ]);
 
-        $data = [
-            'notif' => [
-                'status'  => $request->boolean('notif_status'),
-                'jadwal'  => $request->boolean('notif_jadwal'),
-                'invoice' => $request->boolean('notif_invoice'),
-                'chat'    => $request->boolean('notif_chat'),
-            ],
-            'bahasa_app'   => $request->input('bahasa_app', 'id'),
-            'bahasa_notif' => $request->input('bahasa_notif', 'id'),
-        ];
+        $notif = [];
+        foreach (['status', 'jadwal', 'invoice', 'chat'] as $k) {
+            $notif[$k] = $request->boolean("notif_$k");
+        }
 
-        // SEMENTARA disimpan di session. Untuk permanen, simpan ke database
-        // (mis. kolom JSON "pengaturan" di tabel users).
-        session(['pengaturan' => $data]);
+        $request->user()->update([
+            'preferensi' => [
+                'notif' => $notif,
+                'bahasa_app' => $request->bahasa_app,
+                'bahasa_notif' => $request->bahasa_notif,
+            ]
+        ]);
 
-        // Sambung ke route lang.switch yang sudah ada (memakai session 'locale')
-        session()->put('locale', $data['bahasa_app']);
-
-        return redirect()->route('pengaturan.index')->with('success', 'Pengaturan berhasil disimpan.');
+        return redirect()->route('pengaturan.index')->with('success', 'Pengaturan disimpan.');
     }
 }

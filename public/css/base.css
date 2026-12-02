@@ -1,11 +1,11 @@
-/* base.css - dipakai SEMUA halaman (variabel, layout, sidebar, judul + tab, tombol, alert) */
 :root {
-    --bg: #F5F8FF;
+    --text: #F5F8FF;
     --navy: #1F2A44;
     --line: #C9CEDB;
     --chip: #DCE5FB;
     --muted: #5B6478;
-    --text: #1E2A47;
+    --active: #1E2A47;
+    --zoom: 0.8;
 }
 
 * {
@@ -16,9 +16,10 @@
 
 body {
     font-family: 'Inter', sans-serif;
-    background: var(--bg);
-    color: var(--text);
+    background: var(--text);
+    color: var(--navy);
     font-size: 14px;
+    zoom: var(--zoom);
 }
 
 button {
@@ -34,7 +35,7 @@ a {
     text-decoration: none;
 }
 
-/* ===== LAYOUT ===== */
+
 .layout {
     display: flex;
     min-height: 100vh;
@@ -46,50 +47,52 @@ a {
     padding: 44px 60px 48px;
 }
 
-/* ===== SIDEBAR ===== */
 .sidebar {
-    width: 248px;
+    width: 200px;
+    padding: 50px 16px 32px;
     flex: none;
-    border-right: 1px solid #B5B8C2;
-    padding: 40px 21px;
+    background: var(--navy);
     position: sticky;
     top: 0;
-    height: 100vh;
+    height: calc(100vh / var(--zoom));
 }
 
 .sidebar-logo {
     display: flex;
     justify-content: center;
-    margin-bottom: 64px;
+    margin-bottom: 56px;
 }
 
 .sidebar-logo img {
-    height: 48px;
+    height: 40px;
     width: auto;
+    filter: brightness(0) invert(1);
 }
 
 .sidebar-nav {
     display: flex;
     flex-direction: column;
-    gap: 29px;
+    gap: 16px;
 }
 
 .sidebar-link {
     display: flex;
     align-items: center;
-    gap: 26px;
-    height: 53px;
-    padding: 0 26px;
+    gap: 16px;
+    height: 44px;
+    padding: 0 16px;
     border-radius: 6px;
     font-weight: 700;
-    font-size: 15px;
+    font-size: 14px;
     letter-spacing: .4px;
+    color: #cbd5e1;
+    transition: background .15s, color .15s;
 }
 
 .sidebar-link svg,
 .sidebar-link img {
-    width: 28px;
-    height: 28px;
+    width: 22px;
+    height: 22px;
     flex: none;
 }
 
@@ -101,20 +104,25 @@ a {
     stroke-linejoin: round;
 }
 
-.sidebar-link:hover {
-    background: rgba(31, 42, 68, .06);
+.sidebar-link img {
+    filter: brightness(0) invert(1);
 }
 
-.sidebar-link.active {
-    background: var(--navy);
+.sidebar-link:hover {
+    background: rgba(255, 255, 255, .1);
     color: #fff;
 }
 
-.sidebar-link.active img {
-    filter: invert(1);
+.sidebar-link.active,
+.sidebar-link.active:hover {
+    background: #fff;
+    color: var(--navy);
 }
 
-/* ===== PAGE HEADER + TABS ===== */
+.sidebar-link.active img {
+    filter: none;
+}
+
 .page-title {
     font-size: 32px;
     font-weight: 700;
@@ -213,8 +221,6 @@ a {
         width: 100%;
         height: auto;
         position: static;
-        border: 0;
-        border-bottom: 1px solid #B5B8C2;
         padding: 12px;
     }
 

@@ -1,4 +1,7 @@
-/* profilulasan.css - kartu ulasan */
+body {
+    zoom: 0.8;
+}
+
 .review {
     padding: 22px 22px 18px;
 }
@@ -15,6 +18,16 @@
     border-radius: 50%;
     object-fit: cover;
     flex: none;
+}
+
+.review-avatar-ph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--chip);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 18px;
 }
 
 .review-name {

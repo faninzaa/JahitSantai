@@ -1,5 +1,5 @@
 <x-layouts.guest>
-    <div class="w-full max-w-xl bg-white rounded-2xl shadow-md border border-gray-100 p-10">
+    <div class="w-full max-w-xl bg-white rounded-2xl shadow-md border border-gray-100 p-10 [zoom:0.8]">
         <div class="mb-7">
             <h1 class="text-2xl font-bold text-gray-900">Selamat Datang</h1>
             <p class="text-base text-gray-500 mt-1">Mulai pengalaman jahit custom pertamamu.</p>

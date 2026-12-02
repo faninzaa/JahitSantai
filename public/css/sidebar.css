@@ -1,4 +1,7 @@
-/* ===== JahitSantai - shared styles ===== */
+body {
+    zoom: 0.8;
+}
+
 :root {
   --bg: #F5F8FF;
   --navy: #1F2A44;

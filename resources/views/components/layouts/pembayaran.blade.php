@@ -1,21 +1,26 @@
 @php
-    // konfigurasi tampilan berdasarkan status asli dari database
-    $config = match($status ?? 'pending') {
+    $tampilan = match ($status ?? 'pending') {
+        'paid', 'diproses', 'selesai' => 'lunas',
+        'batal' => 'gagal',
+        default => 'pending',
+    };
+
+    $config = match ($tampilan) {
         'lunas' => [
             'bg'      => '#1F2A44',
-            'icon'    => 'M5 13l4 4L19 7', // checkmark
+            'icon'    => 'M5 13l4 4L19 7',
             'judul'   => 'Pembayaran Berhasil!',
             'badge'   => ($metode ?? 'Midtrans') . ' - Lunas',
             'deskripsi' => "Pesanan #{$noPesanan} telah dibayar dan langsung diteruskan ke penjahit kami.",
         ],
         'gagal' => [
             'bg'      => '#DC2626',
-            'icon'    => 'M6 18L18 6M6 6l12 12', // silang
+            'icon'    => 'M6 18L18 6M6 6l12 12',
             'judul'   => 'Pembayaran Gagal',
             'badge'   => ($metode ?? 'Midtrans') . ' - Gagal',
             'deskripsi' => "Pembayaran untuk pesanan #{$noPesanan} tidak berhasil. Silakan coba lagi.",
         ],
-        default => [ // pending
+        default => [
             'bg'      => '#D97706',
             'icon'    => 'M12 8v4l3 3', // jam
             'judul'   => 'Menunggu Pembayaran',
@@ -23,6 +28,9 @@
             'deskripsi' => "Pesanan #{$noPesanan} sedang menunggu konfirmasi pembayaran.",
         ],
     };
+
+    $urlRiwayat = \Illuminate\Support\Facades\Route::has('pesanan.index') ? route('pesanan.index') : url('/pesanan');
+    $urlBayarLagi = isset($pesanan) ? route('pesanan.bayar', $pesanan->id) : $urlRiwayat;
 @endphp
 
 <div x-data="{ open: true }" x-show="open" x-cloak
@@ -69,14 +77,23 @@
             {{ $config['deskripsi'] }}
         </p>
 
-        @if(($status ?? 'pending') === 'gagal')
-            <a href="{{ url('/pesanan/create') }}"
+        @if ($tampilan === 'gagal')
+            <a href="{{ $urlRiwayat }}"
                 class="mt-6 block w-full py-3 rounded-xl text-white font-semibold transition hover:opacity-90"
                 style="background-color: #1F2A44;">
-                Coba Bayar Lagi
+                Lihat Pesanan
+            </a>
+        @elseif ($tampilan === 'pending')
+            <a href="{{ $urlBayarLagi }}"
+                class="mt-6 block w-full py-3 rounded-xl text-white font-semibold transition hover:opacity-90"
+                style="background-color: #1F2A44;">
+                Lanjut Bayar
+            </a>
+            <a href="{{ $urlRiwayat }}" class="mt-3 block text-sm text-slate-500 hover:text-slate-700 font-medium">
+                Lihat Pesanan
             </a>
         @else
-            <a href="{{ url('/pesanan/' . ($noPesanan ?? '')) }}"
+            <a href="{{ $urlRiwayat }}"
                 class="mt-6 block w-full py-3 rounded-xl text-white font-semibold transition hover:opacity-90"
                 style="background-color: #1F2A44;">
                 Lihat Pesanan

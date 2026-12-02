@@ -8,15 +8,15 @@ use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
-    // Ini buat GET /api/users
     public function index()
     {
-        return User::select('id', 'name', 'email', 'role', 'created_at')
+        $users = User::select('id', 'name', 'email', 'role', 'created_at')
             ->latest()
-            ->paginate(10);
+            ->get();
+
+        return response()->json(['data' => $users]);
     }
 
-    // Ini buat DELETE /api/users/{id}
     public function destroy($id)
     {
         User::findOrFail($id)->delete();

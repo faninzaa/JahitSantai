@@ -1,4 +1,7 @@
-/* profilpengaturan.css - halaman Pengaturan */
+body {
+    zoom: 0.8;
+}
+
 .set-wrap {
     margin-top: 46px;
     max-width: 1069px;

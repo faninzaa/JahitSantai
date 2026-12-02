@@ -7,13 +7,13 @@ use Illuminate\Support\Facades\Schema;
 return new class extends Migration {
     public function up(): void
     {
-        Schema::create('konsultasi', function (Blueprint $table) {
-            $table->id();
-            $table->foreignId('pesanan_id')->constrained('pesanan')->cascadeOnDelete();
-            $table->foreignId('pengirim_id')->constrained('users')->cascadeOnDelete();
-            $table->text('isi_pesan');
-            $table->timestamp('waktu')->useCurrent();
-            $table->timestamps();
+        Schema::table('konsultasi', function (Blueprint $table) {
+            $table->foreignId('pesanan_id')->nullable()->change();
+            $table->foreignId('pelanggan_id')->after('id')
+                ->constrained('users')->cascadeOnDelete();     
+            $table->string('lampiran')->nullable()->after('isi_pesan');
+            $table->timestamp('dibaca_at')->nullable()->after('lampiran');
+            $table->dropColumn('waktu');                           
         });
     }
 

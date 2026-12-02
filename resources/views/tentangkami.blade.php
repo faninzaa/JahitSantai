@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tentang Kami - JahitSantai</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <script>
         tailwind.config = {
             theme: {
@@ -30,38 +31,119 @@
 
 <body class="bg-white text-slate-800">
 
-    {{-- ===================== NAVBAR (disamakan dengan beranda) ===================== --}}
+    {{-- ===================== NAVBAR ===================== --}}
     <header class="bg-white sticky top-0 z-50 border-b border-slate-100">
-        <nav class="max-w-screen-2xl mx-auto px-6 md:px-10 h-20 grid grid-cols-3 items-center">
-
-            <!-- KIRI: logo -->
-            <a href="{{ url('/') }}"
-                class="flex items-center gap-2 text-2xl font-bold text-slate-900 justify-self-start">
-                <img src="{{ asset('images/logoweb.svg') }}" alt="JahitSantai" class="h-13 w-13">
+        <nav class="max-w-screen-2xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
+            <a href="{{ url('/beranda') }}" class="flex items-center gap-2 text-2xl font-bold text-slate-900">
+                <img src="{{ asset('images/logoweb.svg') }}" alt="JahitSantai" class="h-12 w-auto">
             </a>
 
-            <!-- TENGAH: menu -->
-            <ul class="hidden md:flex items-center gap-10 text-slate-700 font-medium justify-self-center">
+            <ul class="hidden md:flex items-center gap-10 text-slate-700 font-medium">
                 <li><a href="{{ url('/beranda') }}" class="hover:text-slate-900">{{ __('nav.home') }}</a></li>
-                <li><a href="{{ url('/katalog') }}" class="hover:text-slate-900">{{ __('nav.services') }}</a></li>
-                <li><a href="{{ url('/tentang-kami') }}"
+                <li><a href="{{ url('/layanan') }}" class="hover:text-slate-900">{{ __('nav.services') }}</a></li>
+                <li><a href="{{ url('/tentangkami') }}"
                         class="text-slate-900 border-b-2 border-slate-900 pb-1">{{ __('nav.about') }}</a></li>
             </ul>
 
-            <!-- KANAN: bahasa + tombol masuk -->
-            <div class="flex items-center gap-3 justify-self-end">
-                <div class="flex items-center text-sm font-medium text-slate-500">
-                    <a href="{{ route('lang.switch', 'id') }}"
-                        class="{{ app()->getLocale() === 'id' ? 'text-slate-900 font-semibold' : '' }}">ID</a>
-                    <span class="mx-1 text-slate-300">/</span>
-                    <a href="{{ route('lang.switch', 'en') }}"
-                        class="{{ app()->getLocale() === 'en' ? 'text-slate-900 font-semibold' : '' }}">EN</a>
+            <div class="flex items-center gap-2" x-data="{ activeMenu: null }"
+                @keydown.escape.window="activeMenu = null">
+
+                {{-- ============ DROPDOWN BAHASA (ID / EN) ============ --}}
+                <div class="relative">
+                    <button @click="activeMenu = (activeMenu === 'lang' ? null : 'lang')" type="button"
+                        aria-label="Pilih bahasa" :aria-expanded="activeMenu === 'lang'"
+                        class="flex items-center justify-center h-10 w-10 rounded-full text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="9" />
+                            <path
+                                d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+                        </svg>
+                    </button>
+
+                    <div x-show="activeMenu === 'lang'" @click.away="activeMenu = null" x-cloak
+                        x-transition:enter="transition ease-out duration-150"
+                        x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+                        class="absolute right-0 mt-2 w-44 bg-white rounded-lg shadow-lg border border-slate-100 py-1 z-50">
+                        @foreach (['id' => 'Indonesia', 'en' => 'English'] as $kode => $nama)
+                            <a href="{{ route('lang.switch', $kode) }}"
+                                class="flex items-center justify-between px-4 py-2 text-sm hover:bg-slate-50 {{ app()->getLocale() === $kode ? 'text-slate-900 font-semibold' : 'text-slate-600' }}">
+                                <span>{{ $nama }}</span>
+                                @if (app()->getLocale() === $kode)
+                                    <svg class="h-4 w-4 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M5 12l5 5 9-10" />
+                                    </svg>
+                                @endif
+                            </a>
+                        @endforeach
+                    </div>
                 </div>
 
-                <a href="{{ url('/login') }}" class="px-5 py-2.5 rounded-md text-white font-semibold transition"
-                    style="background-color: #1F2A44;">
-                    {{ __('nav.login') }}
-                </a>
+                @auth
+                    {{-- ============ MENU NOTIFIKASI ============ --}}
+                    <div class="relative">
+                        <button @click="activeMenu = (activeMenu === 'notif' ? null : 'notif')" type="button"
+                            aria-label="Notifikasi"
+                            class="flex items-center justify-center h-10 w-10 rounded-full text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+                            <svg class="h-5 w-5 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0" />
+                            </svg>
+                        </button>
+
+                        <div x-show="activeMenu === 'notif'" @click.away="activeMenu = null" x-cloak
+                            x-transition:enter="transition ease-out duration-150"
+                            x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+                            class="absolute right-0 mt-2 w-72 bg-white rounded-lg shadow-lg border border-slate-100 py-2 z-50">
+                            <div class="px-4 py-2 border-b border-slate-100 font-semibold text-sm text-slate-900">
+                                Notifikasi
+                            </div>
+                            <div class="px-4 py-6 text-sm text-slate-500 text-center">
+                                Belum ada notifikasi.
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- ============ DROPDOWN AKUN ============ --}}
+                    <div class="relative">
+                        <button @click="activeMenu = (activeMenu === 'akun' ? null : 'akun')" type="button"
+                            class="flex items-center justify-center h-10 w-10 rounded-full overflow-hidden bg-navy text-white font-semibold text-sm focus:outline-none">
+                            @if (!empty(auth()->user()->foto))
+                                <img src="{{ asset('storage/' . auth()->user()->foto) }}" alt="{{ auth()->user()->name }}"
+                                    class="h-full w-full object-cover">
+                            @else
+                                {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                            @endif
+                        </button>
+
+                        <div x-show="activeMenu === 'akun'" @click.away="activeMenu = null" x-cloak
+                            x-transition:enter="transition ease-out duration-150"
+                            x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+                            class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-slate-100 py-2 z-50">
+                            <div class="px-4 py-2 border-b border-slate-100">
+                                <p class="text-sm font-semibold text-slate-900">{{ auth()->user()->name }}</p>
+                                <p class="text-xs text-slate-500 truncate">{{ auth()->user()->email }}</p>
+                            </div>
+                            <a href="{{ route('profil.show') }}"
+                                class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">
+                                Profil Saya
+                            </a>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit"
+                                    class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-slate-50">
+                                    Keluar
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                @else
+                    <a href="{{ url('/login') }}" class="ml-1 px-5 py-2.5 rounded-md text-white font-semibold transition"
+                        style="background-color: #1F2A44;">
+                        {{ __('nav.login') }}
+                    </a>
+                @endauth
             </div>
         </nav>
     </header>

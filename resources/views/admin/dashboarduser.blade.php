@@ -37,22 +37,24 @@
                     </div>
                 </div>
                 <div class="me" id="meBtn">
-                    <div class="av"></div>
-                    <div><b>Admin</b><small>afaninkaza@gmail.com</small></div>
+                    <div class="av">
+                        <div class="av">{{ mb_strtoupper(mb_substr(Auth::user()->name, 0, 1)) }}</div>
+                    </div>
+                    <div>
+                        <b>{{ Auth::user()->name }}</b>
+                        <small>{{ Auth::user()->email }}</small>
+                    </div>
                     <div class="menu" id="meMenu">
-                        <a href="/profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <circle cx="12" cy="8" r="4" />
-                                <path d="M4 21c0-4 4-6 8-6s8 2 8 6" />
-                            </svg>Profil</a>
-                        <a href="/pengaturan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2">
-                                <circle cx="12" cy="12" r="3" />
-                                <path
-                                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
-                            </svg>Pengaturan</a>
-                        <a href="#" id="logoutLink" class="red">Keluar</a>
+                        <a href="/profil"><!-- svg profil -->Profil</a>
+                        <a href="/pengaturan"><!-- svg pengaturan -->Pengaturan</a>
+                        <a href="#" id="logoutLink" class="red"
+                            onclick="event.preventDefault();document.getElementById('logout-form').submit();">Keluar</a>
                     </div>
                 </div>
+
+                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display:none">
+                    @csrf
+                </form>
             </header>
             <div class="content">
                 <section class="view on" id="v-user">
@@ -68,11 +70,17 @@
                             <option value="admin">Admin</option>
                             <option value="user">User</option>
                         </select>
+                        <select id="perPage" class="pill sel" aria-label="Baris per halaman">
+                            <option value="10">10 baris</option>
+                            <option value="25">15 baris</option>
+                            <option value="50">20 baris</option>
+                        </select>
                     </div>
                     <div class="tablewrap">
                         <table class="u">
                             <thead>
                                 <tr>
+                                    <th class="c" style="width:60px">No</th>
                                     <th style="width:238px">Nama</th>
                                     <th style="width:270px">Email</th>
                                     <th class="c" style="width:230px">Role</th>
@@ -88,7 +96,10 @@
             </div>
         </main>
     </div>
+    <script src="{{ asset('js/adminnav.js') }}"></script>
+    <script src="{{ asset('js/pagination.js') }}"></script>
     <script src="{{ asset('js/admin.js') }}"></script>
+</body>
 </body>
 
 </html>
